@@ -24,6 +24,7 @@ public class GlobalExceptionHandler {
 
     private static ProblemDetail problem(HttpStatus status, OrdersException error) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, error.getMessage());
+        problem.setProperty("code", error.getCode());
         return problem;
     }
 }
