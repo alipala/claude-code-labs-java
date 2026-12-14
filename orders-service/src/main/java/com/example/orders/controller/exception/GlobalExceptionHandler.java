@@ -18,6 +18,11 @@ public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler
+    ProblemDetail handle(ResourceNotFoundException error) {
+        return problem(HttpStatus.NOT_FOUND, error);
+    }
+
+    @ExceptionHandler
     ProblemDetail handle(BusinessRuleException error) {
         return problem(HttpStatus.CONFLICT, error);
     }
