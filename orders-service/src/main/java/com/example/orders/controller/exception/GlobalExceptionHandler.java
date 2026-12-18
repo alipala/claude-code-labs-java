@@ -27,6 +27,12 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.CONFLICT, error);
     }
 
+    @ExceptionHandler
+    ProblemDetail handle(ProviderUnavailableException error) {
+        log.error(error.getMessage(), error);
+        return problem(HttpStatus.SERVICE_UNAVAILABLE, error);
+    }
+
     private static ProblemDetail problem(HttpStatus status, OrdersException error) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, error.getMessage());
         problem.setProperty("code", error.getCode());
