@@ -1,0 +1,54 @@
+diff --git a/orders-service/src/main/java/com/example/orders/service/ShippingCalculator.java b/orders-service/src/main/java/com/example/orders/service/ShippingCalculator.java
+new file mode 100644
+index 0000000..ff1e5b7
+--- /dev/null
++++ b/orders-service/src/main/java/com/example/orders/service/ShippingCalculator.java
+@@ -0,0 +1,19 @@
++package com.example.orders.service;
++
++import com.example.orders.domain.db.OrderEntity;
++import org.springframework.stereotype.Service;
++
++/** Works out what it costs to send an order. */
++@Service
++public class ShippingCalculator {
++
++    private static final double PER_PIECE = 0.35;
++    private static final double BASE = 4.95;
++
++    public double costOf(OrderEntity order) {
++        int pieces = order.getLines().stream().mapToInt(line -> line.getQuantity()).sum();
++        double cost = BASE + pieces * PER_PIECE;
++        System.out.println("Shipping for " + pieces + " pieces: " + cost);
++        return cost;
++    }
++}
+diff --git a/orders-service/src/test/java/com/example/orders/service/ShippingCalculatorTest.java b/orders-service/src/test/java/com/example/orders/service/ShippingCalculatorTest.java
+new file mode 100644
+index 0000000..c166fdf
+--- /dev/null
++++ b/orders-service/src/test/java/com/example/orders/service/ShippingCalculatorTest.java
+@@ -0,0 +1,23 @@
++package com.example.orders.service;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++import java.math.BigDecimal;
++import java.time.LocalDate;
++import java.util.List;
++
++import com.example.orders.domain.db.OrderEntity;
++import com.example.orders.domain.db.OrderLineEntity;
++import com.example.orders.domain.enums.OrderStatus;
++import org.junit.jupiter.api.Test;
++
++class ShippingCalculatorTest {
++
++    @Test
++    void addsAnAmountPerPieceToTheBasePrice() {
++        OrderLineEntity lamps = new OrderLineEntity("HOM-101", "Desk lamp", "home", 2, new BigDecimal("34.95"));
++        OrderEntity order = new OrderEntity(501L, LocalDate.of(2026, 12, 1), OrderStatus.NEW, List.of(lamps));
++
++        assertThat(new ShippingCalculator().costOf(order)).isEqualTo(5.65);
++    }
++}

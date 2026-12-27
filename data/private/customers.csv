@@ -1,0 +1,6 @@
+customer_id,name,email,phone,city
+501,Marit Voss,marit.voss@example.com,+31 6 5550 1101,Utrecht
+502,Tomas Lind,tomas.lind@example.com,+31 6 5550 1102,Rotterdam
+503,Nadia Brook,nadia.brook@example.com,+31 6 5550 1103,Delft
+504,Oscar Reyes,oscar.reyes@example.com,+31 6 5550 1104,Leiden
+505,Ines Calder,ines.calder@example.com,+31 6 5550 1105,Breda

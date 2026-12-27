@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.example.orders</groupId>
+    <artifactId>orders-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>orders-mcp</artifactId>
+  <name>orders-mcp</name>
+  <description>A read-only MCP server for the shop database of Lab 6. Built only with the profile lab6: ./mvnw -Plab6 package</description>
+
+  <properties>
+    <mcp-sdk.version>2.2.1</mcp-sdk.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.modelcontextprotocol.sdk</groupId>
+      <artifactId>mcp</artifactId>
+      <version>${mcp-sdk.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <!-- Writes the log to standard error. Standard output belongs to the protocol. -->
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>orders-mcp</finalName>
+    <plugins>
+      <plugin>
+        <!-- Puts everything into one file, so that java -jar is enough to start the server. -->
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>com.example.orders.mcp.OrdersMcp</mainClass>
+          <outputDirectory>${project.basedir}/..</outputDirectory>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

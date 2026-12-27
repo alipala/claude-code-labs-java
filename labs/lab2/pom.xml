@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.example.orders</groupId>
+    <artifactId>orders-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>lab2</artifactId>
+  <name>lab2</name>
+  <description>The tests of Lab 2. They are part of the build only with the profile lab2: ./mvnw -Plab2 test</description>
+
+  <properties>
+    <!-- labs/Check.java runs its own tests in this module, with its own folders. -->
+    <lab.tests>${project.basedir}/tests</lab.tests>
+    <lab.target>${project.basedir}/target</lab.target>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.example.orders</groupId>
+      <artifactId>orders-service</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <directory>${lab.target}</directory>
+    <testSourceDirectory>${lab.tests}</testSourceDirectory>
+    <testResources>
+      <testResource>
+        <directory>${project.basedir}/../../orders-service/src/test/resources</directory>
+      </testResource>
+    </testResources>
+  </build>
+</project>

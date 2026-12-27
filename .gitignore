@@ -1,0 +1,12 @@
+target/
+notes/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+tools/*.jar
+tools/*.jar.original
+data/*.db

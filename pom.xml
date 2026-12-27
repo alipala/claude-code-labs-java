@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.example.orders</groupId>
+  <artifactId>orders-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>orders-parent</name>
+  <description>A small orders back end: the sample project of the Claude Code labs for Java engineers</description>
+
+  <modules>
+    <module>orders-service</module>
+    <module>orders-itest</module>
+  </modules>
+
+  <properties>
+    <java.version>17</java.version>
+    <!-- Only orders-service can be started: ./mvnw spring-boot:run works from this folder. -->
+    <spring-boot.run.skip>true</spring-boot.run.skip>
+    <mapstruct.version>1.6.3</mapstruct.version>
+    <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+    <rest-assured.version>7.0.1</rest-assured.version>
+    <wiremock.version>3.13.3</wiremock.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>com.example.orders</groupId>
+        <artifactId>orders-service</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.mapstruct</groupId>
+        <artifactId>mapstruct</artifactId>
+        <version>${mapstruct.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>rest-assured</artifactId>
+        <version>${rest-assured.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>json-path-gpath</artifactId>
+        <version>${rest-assured.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.wiremock</groupId>
+        <artifactId>wiremock-standalone</artifactId>
+        <version>${wiremock.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <profiles>
+    <profile>
+      <!-- Adds the tests of Lab 2: ./mvnw -Plab2 test. Some of them fail until the lab is done. -->
+      <id>lab2</id>
+      <modules>
+        <module>labs/lab2</module>
+      </modules>
+    </profile>
+    <profile>
+      <!-- Adds the MCP server of Lab 6: ./mvnw -Plab6 package -DskipTests -->
+      <id>lab6</id>
+      <modules>
+        <module>tools/orders-mcp</module>
+      </modules>
+    </profile>
+  </profiles>
+</project>
