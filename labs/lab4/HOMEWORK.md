@@ -1,6 +1,6 @@
 # Lab 4 homework: Skills, hooks, and automation
 
-**Time:** about 45 minutes, in your own time · Do the [three steps of the lab](README.md) first
+**Time:** about 60 minutes, in your own time · Do the [three steps of the lab](README.md) first
 
 Stay on your `lab4` branch. If you have time for two steps only, do 1 and 3.
 
@@ -12,6 +12,7 @@ Stay on your `lab4` branch. If you have time for two steps only, do 1 and 3.
 | [4](#4-a-hook-that-is-only-yours) | Where settings.json lives |
 | [5](#5-rules-that-survive-a-long-session) | Where hooks attach in a session |
 | [6](#6-share-it-as-a-plugin) | Read a skill before you install it |
+| [7](#7-a-skill-that-writes-skills) | Build a skill from work you already did; Your turn |
 
 ### 1. A skill that Claude starts
 
@@ -159,6 +160,72 @@ review-checklist skill.
 
 Before you install a plugin of somebody else, read it: its hooks run on your machine.
 
+### 7. A skill that writes skills
+
+> **Goal:** a skill for a job of your own team, written by a skill that writes skills.
+
+**Example.** You know the job by heart, and that is why you forget to write half of it down. A good interviewer asks about the half you forgot.
+
+`skill-creator` is a plugin from Anthropic. It asks you questions, writes the skill, and can measure whether the skill helps.
+
+#### 7a. Install it
+
+Read it first, as the slide says: open [its folder on GitHub](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator), and look at `SKILL.md` and `scripts/`. Then type this in Claude:
+
+```
+/plugin install skill-creator@claude-plugins-official
+```
+
+> **You should see:** `skill-creator` in the list when you type `/plugin` and open the installed plugins.
+
+> **If not:** if the marketplace is not found, type `/plugin marketplace add anthropics/claude-plugins-official` and install again. If your company blocks plugins, skip this step.
+
+#### 7b. Let it interview you
+
+Use your idea from the slide "Your turn: a skill for your team", or take this one.
+
+**A prompt you can use**
+
+```
+Use the skill-creator skill to make a skill for our team.
+The idea: new-endpoint, the checklist for a new endpoint:
+address, record, rule, unit test, integration test.
+Ask me at most three questions first. Then write it to
+.claude/skills/new-endpoint/SKILL.md, under 40 lines.
+Do not run test cases yet.
+```
+
+Answer the questions. Then read the file: is this how your team does it?
+
+**Try it.** Leave Claude, start it again, and ask without the name of the skill:
+
+```
+We need an endpoint that returns the five newest orders.
+What are the steps?
+```
+
+> **You should see:** Claude loads `new-endpoint`, and its answer follows your checklist.
+
+> **If not:** ask skill-creator to improve the `description`.
+
+#### 7c. Optional: does a skill help?
+
+The same question, once with the skill and once without. Parts of the plugin are Python scripts; this prompt does not need them, but Claude may ask to run one. It starts helpers of its own, so it uses more tokens than the other steps.
+
+**A prompt you can use**
+
+```
+Use the skill-creator skill to evaluate our
+review-checklist skill. One test case is enough:
+"Can you look over OrderController?"
+Run it once with the skill and once without it.
+Show me both results side by side in a small table here
+in the chat, with the tokens and the time.
+Do not open the review viewer, and do not change the skill.
+```
+
+> **You should see:** two results next to each other. The one with the skill goes through every team rule. The one without it may leave rules out, and may find something that no rule mentions. Which one do you want from a review?
+
 ## Check
 
 **Terminal**
@@ -167,7 +234,7 @@ Before you install a plugin of somebody else, read it: its hooks run on your mac
 $ java labs/Check.java 4 homework
 ```
 
-PASS means steps 1 to 5 work. Step 6 has no check.
+PASS means steps 1 to 5 work. Steps 6 and 7 have no check.
 
 ## Clean up
 
@@ -179,3 +246,5 @@ Git ignores your own settings, so they would follow you into the next labs:
 $ rm .claude/settings.local.json
 $ ls ~/.claude/skills
 ```
+
+The plugin of step 7 is active in all your projects. If you do not want to keep it, type `/plugin uninstall skill-creator@claude-plugins-official` in Claude.

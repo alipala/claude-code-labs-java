@@ -229,4 +229,4 @@ $ git commit -m "Lab 4"
 
 ## Homework
 
-[HOMEWORK.md](HOMEWORK.md) has six short steps: a skill that Claude starts by itself, your own copy of a team skill, a closed folder, a hook that is only yours, rules that survive a long session, and a plugin.
+[HOMEWORK.md](HOMEWORK.md) has seven short steps: a skill that Claude starts by itself, your own copy of a team skill, a closed folder, a hook that is only yours, rules that survive a long session, a plugin, and a skill that writes skills.

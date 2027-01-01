@@ -22,7 +22,7 @@ $ java labs/Check.java 0
 | [1](labs/lab1/README.md) | Fundamentals | First conversations | 25 min | [4 steps](labs/lab1/HOMEWORK.md) |
 | [2](labs/lab2/README.md) | Prompt Engineering | Bug hunt | 30 min | [4 steps](labs/lab2/HOMEWORK.md) |
 | [3](labs/lab3/README.md) | Context Engineering | Write the instructions | 35 min | [4 steps](labs/lab3/HOMEWORK.md) |
-| [4](labs/lab4/README.md) | Skills, Hooks, and Automation | Skills, hooks, and automation | 40 min | [6 steps](labs/lab4/HOMEWORK.md) |
+| [4](labs/lab4/README.md) | Skills, Hooks, and Automation | Skills, hooks, and automation | 40 min | [7 steps](labs/lab4/HOMEWORK.md) |
 | [5](labs/lab5/README.md) | Agentic Workflows | A gate and two parallel changes | 35 min | [4 steps](labs/lab5/HOMEWORK.md) |
 | [6](labs/lab6/README.md) | MCP Servers & External Tools | Connect and delegate | 30 min | [3 steps](labs/lab6/HOMEWORK.md) |
 | [7](labs/lab7/README.md) | Development Workflows | One feature, end to end | 40 min | [3 steps](labs/lab7/HOMEWORK.md) |
